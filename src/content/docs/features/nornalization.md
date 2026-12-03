@@ -1,0 +1,19 @@
+
+
+## Language representation
+Choose how language metadata is stored and displayed. This is a representation preference — provider values are normalized to canonical language data first.
+
+Simple: English, Japanese, French
+Locale: en, ja, fr — or en-GB, en-US when region is available
+
+## Genres
+
+Define your genre hierarchy and map provider aliases to canonical genre terms.
+
+## Tags
+
+Define tag vocabulary and aliases. Tags may remain flat or use hierarchy as needed.
+
+## Custom Metadata Fields
+
+Define optional metadata extensions scoped by media module and entity type. Custom fields are separate from canonical metadata and provider fields.
