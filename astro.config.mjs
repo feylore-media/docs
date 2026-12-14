@@ -1,6 +1,35 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import starlightOpenAPI, { openAPISidebarGroups } from 'starlight-openapi';
+import { existsSync, readdirSync } from 'node:fs';
+
+const openApiSchema = 'src/content/docs/api/specs/latest.json';
+const openApiEnabled = existsSync(openApiSchema);
+const openApiVersions = openApiEnabled
+  ? readdirSync('src/content/docs/api/specs', { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => entry.name)
+      .filter((version) => existsSync(`src/content/docs/api/specs/${version}/openapi.json`))
+  : [];
+const openApiConfigs = [
+  ...(openApiEnabled
+    ? [
+        {
+          base: 'api/latest',
+          schema: openApiSchema,
+          sidebar: { label: 'API (latest)', collapsed: true },
+          snippets: { operation: false },
+        },
+      ]
+    : []),
+  ...openApiVersions.map((version) => ({
+    base: `api/${version}`,
+    schema: `src/content/docs/api/specs/${version}/openapi.json`,
+    sidebar: { label: `API (${version})`, collapsed: true },
+    snippets: { operation: false },
+  })),
+];
 
 export default defineConfig({
   site: 'https://feylore-media.github.io',
@@ -28,7 +57,10 @@ export default defineConfig({
           label: 'Self-hosting',
           items: [{ autogenerate: { directory: 'self_hosting' } }],
         },
+        ...(openApiEnabled ? openAPISidebarGroups : []),
       ],
+
+      plugins: openApiConfigs.length ? [starlightOpenAPI(openApiConfigs)] : [],
 
       social: [
         {
