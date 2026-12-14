@@ -1,4 +1,9 @@
+---
+title: Normalization
+description: Metadata normalization and representation preferences in Feylore.
+---
 
+Documentation coming soon.
 
 ## Language representation
 Choose how language metadata is stored and displayed. This is a representation preference — provider values are normalized to canonical language data first.

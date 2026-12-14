@@ -1,3 +1,10 @@
+---
+title: Shelves
+description: Shelves for organizing and presenting library content.
+---
+
+Documentation coming soon.
+
 ## Shelves
 Presentation - icon and color
 Scope: Global or per Module. They will only show up in those areas.

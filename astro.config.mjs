@@ -11,6 +11,25 @@ export default defineConfig({
       title: 'Feylore Docs',
       description: 'Official Feylore documentation and API reference',
 
+      sidebar: [
+        {
+          label: 'Start here',
+          items: [{ slug: '' }],
+        },
+        {
+          label: 'Features',
+          items: [{ autogenerate: { directory: 'features' } }],
+        },
+        {
+          label: 'Ingestion pipeline',
+          items: [{ autogenerate: { directory: 'ingestion_pipeline' } }],
+        },
+        {
+          label: 'Self-hosting',
+          items: [{ autogenerate: { directory: 'self_hosting' } }],
+        },
+      ],
+
       social: [
         {
           icon: 'github',

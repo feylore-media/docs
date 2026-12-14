@@ -1,3 +1,10 @@
+---
+title: Metadata Parsers
+description: Metadata parser architecture and provider-specific parsing in Feylore.
+---
+
+Documentation coming soon.
+
 ## Metadata Parsers
 The goal for this was for each one to be basically individual plugins for easy editing. I think media consumption and regional differences made a strong case for seperation. Feylore is bundled with a global core. Some published as default are likely easier on API calls as well or take no end user setup. It might take some configuration to best suit your needs.
 

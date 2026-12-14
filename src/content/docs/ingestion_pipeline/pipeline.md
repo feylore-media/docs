@@ -1,3 +1,8 @@
+---
+title: Ingestion pipeline
+description: The ten-stage pipeline for importing and preparing media in Feylore.
+---
+
 Feylore uses a 10 step pipeline for incoming media. All of it is configured via presets in the admin panel. Use as much of it or as little of it as you need. 
 
 Each step is built as a plugin. A registered plugin can declare an action before or after, or replace the step entirely. 

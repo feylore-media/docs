@@ -1,3 +1,10 @@
+---
+title: Channels
+description: Channels features and functionality in Feylore.
+---
+
+Documentation coming soon.
+
 ┌──────────────────────────────────────────────────────────────┐
 │  CHANNEL NAME                         ♥ Follow   •••          │
 │  @allie · "Fantasy, animation, and things I leave on at 2am" │
