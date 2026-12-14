@@ -1,6 +1,18 @@
-Feylore uses a 10 step pipeline for incoming media. All of it is configured via presets in the admin panel. Use as much of it or as little of it as you need. 
+---
+title: Ingestion pipeline
+description: The ten-stage pipeline for importing and preparing media in Feylore.
+---
 
-Each step is built as a plugin. A registered plugin can declare an action before or after, or replace the step entirely. 
+Feylore uses a ten-stage pipeline for incoming media. You choose how much of it
+to use through [presets](/docs/ingestion_pipeline/presets/). A well-formed file
+can move quickly through the stages, while an uncertain match or unsafe archive
+can pause for review.
+
+Each stage has optional operations. For example, you can enrich metadata
+without converting a file, or defer artwork until after the item is visible in
+your library.
+
+## The ten stages
 
 | # | Stage | Inputs | Outputs / exit condition |
 |---|---|---|---|
@@ -15,17 +27,20 @@ Each step is built as a plugin. A registered plugin can declare an action before
 | 09 | Storage & verification | Transfer plan and artifacts | Verified durable media or permitted external reference |
 | 10 | Library publication & reporting | Verified representation and metadata | Canonical registration, indexing events, outcome and summary |
 
-The example used during planning was a simple epub converted to a 3.3 epub file, metadata corrected by a general consensus of parsers, and then a media overlay/read aloud file generated, and then correctly renamed and filed in your storage mount.
+For example, an EPUB can be checked, matched to a book, enriched from local
+metadata and a provider, normalized when needed, enhanced with chapters or
+Media Overlays, and then stored using your naming policy. If enhancement is
+slow, the book can still be published first.
 
-Potental Realized Problems
-* This will likely destroy API calls on larger inputs and get the domain banned
-* Worker nodes could help, but they are still on the host specs typically
-* Every media types doesn't need this entire pipeline. A 'perfect' file should fly through this
-* Arr support. A mount should be declared to be watched and we do zero file touching
-* Time Consuming: 1000% Logically grouping files is priority and delivering them based on admin defined presets. For a million files, this could deliver batches for a week or two. (in theory, hopefully not in pratice that long)
+## Watched folders and external libraries
 
-Future Plans
-Content Editing: TOC Stripping, TOC Generation, Chapter Merging, Margin Editing
-VPN Spliting for API calls
-Additional worker nodes
-Marking all incoming as read/unread/etc
+Watched folders wait for a copy to finish before processing it. Repeated events
+do not create duplicate imports. A read-only or externally managed location can
+be indexed in place; Feylore does not silently rename or reorganize it.
+
+## Review and recovery
+
+Every import reports successes, skips, deferred work, retries, and items that
+need attention. Large batches are processed in smaller pieces, so usable media
+can appear before the entire collection finishes. A provider outage or optional
+enhancement failure does not make an existing local file unusable.

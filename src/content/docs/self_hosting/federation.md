@@ -1,3 +1,8 @@
+---
+title: Federation
+description: Federation concepts and participation boundaries for Feylore instances.
+---
+
 Instance	Enable federation, allowlist/blocklist instances, discovery permissions
 Club	Federation enabled or disabled
 User	Opt into federation, remote participation and profile sharing

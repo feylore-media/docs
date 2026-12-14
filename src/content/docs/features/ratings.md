@@ -1,3 +1,10 @@
+---
+title: Ratings
+description: Ratings and rating preferences in Feylore.
+---
+
+Documentation coming soon.
+
 All media rating falls into two modes: Simple or Advanced
 
 Simple: Declare 1-5 or 1-10 Stars and an option to allow half stars and be done

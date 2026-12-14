@@ -1,0 +1,105 @@
+name: Documentation screenshots
+
+on:
+  repository_dispatch:
+    types: [feylore-release]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Feylore release tag to capture
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: docs-screenshots
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      RELEASE_TAG: ${{ inputs.release_tag || github.event.client_payload.release_tag }}
+      DOCS_EMAIL: docs-screenshot@example.invalid
+      DOCS_PASSWORD: isolated-documentation-password
+    steps:
+      - name: Checkout documentation
+        uses: actions/checkout@v6
+
+      - name: Checkout released Feylore application
+        uses: actions/checkout@v6
+        with:
+          repository: feylore-media/feylore
+          ref: ${{ inputs.release_tag || github.event.client_payload.release_tag }}
+          path: application
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 26
+          cache: pnpm
+          cache-dependency-path: application/pnpm-lock.yaml
+
+      - name: Install screenshot runner
+        working-directory: application
+        run: pnpm install --frozen-lockfile && pnpm exec playwright install --with-deps chromium
+
+      - name: Start isolated released application
+        working-directory: application
+        env:
+          POSTGRES_PASSWORD: disposable-documentation-postgres
+          SESSION_SECRET: disposable-documentation-session-secret
+          APP_URL: http://127.0.0.1:3000
+          FEYLORE_IMAGE: ghcr.io/feylore-media/feylore:${{ env.RELEASE_TAG }}
+          SEED_MODE: demo
+        run: |
+          export FEYLORE_IMAGE="ghcr.io/feylore-media/feylore:${RELEASE_TAG#v}"
+          docker compose up -d
+          for attempt in {1..60}; do
+            if curl --fail --silent http://127.0.0.1:3000/health/live >/dev/null; then break; fi
+            sleep 2
+          done
+          curl --fail --silent http://127.0.0.1:3000/api/v1/auth/setup \
+            -H 'Content-Type: application/json' \
+            --data '{"email":"docs-screenshot@example.invalid","username":"docs-screenshot","displayName":"Documentation Demo","password":"isolated-documentation-password"}'
+          docker compose restart feylore
+          sleep 5
+
+      - name: Capture declared documentation screenshots
+        working-directory: application
+        env:
+          FEYLORE_DOCS_SCREENSHOT_BASE_URL: http://127.0.0.1:3000
+          FEYLORE_DOCS_SCREENSHOT_DIR: ${{ github.workspace }}/release-screenshots
+          FEYLORE_DOCS_SCREENSHOT_ALL: "true"
+          FEYLORE_DOCS_SCREENSHOT_EMAIL: docs-screenshot@example.invalid
+          FEYLORE_DOCS_SCREENSHOT_PASSWORD: isolated-documentation-password
+          FEYLORE_DOCS_SCREENSHOT_VERSION: ${{ env.RELEASE_TAG }}
+          FEYLORE_DOCS_SCREENSHOT_COMMIT: ${{ github.sha }}
+        run: pnpm docs:screenshots
+
+      - name: Publish screenshots without replacing prior captures on failure
+        run: |
+          target="public/screenshots/releases/${RELEASE_TAG}"
+          mkdir -p "$target"
+          cp application/release-screenshots/*.png "$target/"
+          cp application/release-screenshots/manifest.json "$target/"
+          git add "$target"
+          if ! git diff --cached --quiet; then
+            git config user.name github-actions[bot]
+            git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+            git commit -m "docs: capture Feylore ${RELEASE_TAG} screenshots"
+            git push
+          else
+            echo "No screenshot changes to publish"
+          fi
+
+      - name: Tear down disposable application
+        if: always()
+        working-directory: application
+        run: docker compose down -v
