@@ -7,10 +7,23 @@ Administration is separate from personal settings. The backend remains
 authoritative for roles, permissions, storage access, and administrative
 actions; hiding a navigation item is not an authorization boundary.
 
-Implemented administration areas include account and role management,
-instance appearance and branding, storage locations, metadata provider and
-dataset controls, font registry management, task and job operations, audit
-visibility, module configuration, and release information checks.
+Administration areas include account and role management, instance appearance
+and branding, storage locations, metadata provider and dataset controls, font
+registry management, task and job operations, audit visibility, module
+configuration, and release information checks.
+
+An administrator can set enabled media modules, defaults for new accounts,
+upload limits, metadata policies, font upload permissions, storage behavior,
+and instance-wide appearance preferences. Personal settings remain separate:
+users can choose their own appearance, fonts, reading preferences, privacy, and
+Home layout within the limits of the instance.
+
+## Jobs and maintenance
+
+Scanning, importing, metadata refresh, indexing, conversion, artwork, and
+other long-running work appear as observable jobs. Administrators can inspect
+progress, retry recoverable failures, and review reports without treating a
+partially completed batch as a mystery.
 
 Administrators should treat storage roots, uploads, archives, provider URLs,
 and credentials as untrusted boundaries. Feylore uses configured roots,

@@ -20,6 +20,8 @@ repository. A planning page alone does not count as implementation evidence.
 | Reading and journals | [Reading, history, and journals](/docs/features/reading/) | Implemented boundaries documented; browser acceptance remains partial. |
 | Playback and downloads | [Playback and downloads](/docs/features/playback/) | User-state and file/download invariants documented; offline UX remains partial. |
 | Administration and storage | [Administration](/docs/self_hosting/administration/), [storage](/docs/self_hosting/storage/) | Core boundaries documented; full deployment and platform acceptance remains partial. |
+| Organization and ownership | [Shelves, Universes, and Orders](/docs/features/organization/), [physical media](/docs/features/physical-media/) | User-facing organization and physical-copy workflows documented. |
+| Social and buddy reads | [Social features and buddy reads](/docs/features/social/) | Clubs, schedules, sharing boundaries, and V1 limits documented. |
 | Ingestion stages | [Ingestion pipeline](/docs/ingestion_pipeline/pipeline/) | Stage pages and preset entry point exist; detailed operational examples remain partial. |
 | Self-hosting foundations | [Installation](/docs/self_hosting/installation/), [reverse proxy](/docs/self_hosting/reverse_proxy/) | Existing pages are structurally present; deployment examples remain incomplete. |
 | OpenAPI documentation foundation | [API documentation](/docs/api/) | Plugin and release synchronization are ready; application contract migration is separate. |
@@ -36,10 +38,10 @@ repository. A planning page alone does not count as implementation evidence.
 
 ## Implemented areas without complete public documentation
 
-The next migration pass should cover physical ownership, Orders and Universes,
-privacy, notifications, task and job operations, and user preference ownership.
-Reading history, journals, playback, downloads, administration, and storage now
-have boundary pages but still need deeper task-oriented walkthroughs.
+The next migration pass should cover privacy, notifications, task and job
+operations, user preference ownership, and deeper media-specific walkthroughs.
+Physical ownership, Orders and Universes, social features, reading, playback,
+administration, and storage now have public task-oriented pages.
 
 ## Screenshot and validation gaps
 

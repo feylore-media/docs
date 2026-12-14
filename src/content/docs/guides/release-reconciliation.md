@@ -26,6 +26,9 @@ checks that the released application, screenshots, and wording agree.
   instructions against the release artifacts.
 - [ ] Publish generated OpenAPI pages only when the application release emits a
   validated public specification.
+- [ ] Decide the scope of personal normalization preferences, instance defaults,
+  mood vocabulary, custom hierarchies, and conditional categories before
+  documenting them as product settings.
 
 ## When sources disagree
 
