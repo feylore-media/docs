@@ -39,6 +39,11 @@ export default defineConfig({
     starlight({
       title: 'Feylore Docs',
       description: 'Official Feylore documentation and API reference',
+      logo: {
+        src: './src/assets/branding/feylore-logo.png',
+        alt: 'Feylore',
+      },
+      favicon: '/docs/branding/favicon.svg',
 
       sidebar: [
         {
@@ -56,6 +61,10 @@ export default defineConfig({
         {
           label: 'Self-hosting',
           items: [{ autogenerate: { directory: 'self_hosting' } }],
+        },
+        {
+          label: 'Guides and references',
+          items: [{ autogenerate: { directory: 'guides' } }],
         },
         ...(openApiEnabled ? openAPISidebarGroups : []),
       ],
