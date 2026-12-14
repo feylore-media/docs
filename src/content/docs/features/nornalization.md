@@ -3,7 +3,13 @@ title: Normalization
 description: Metadata normalization and representation preferences in Feylore.
 ---
 
-Documentation coming soon.
+Normalization converts provider and embedded values into stable application
+representations while preserving the source evidence. It is distinct from a
+user-facing display preference: for example, language data can be normalized to
+canonical values and displayed as a simple language name or a locale.
+
+Normalization and conversion do not make a file unusable when a preferred
+target cannot be produced; the original representation can remain available.
 
 ## Language representation
 Choose how language metadata is stored and displayed. This is a representation preference — provider values are normalized to canonical language data first.

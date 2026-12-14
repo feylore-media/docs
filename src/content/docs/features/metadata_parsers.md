@@ -3,7 +3,15 @@ title: Metadata Parsers
 description: Metadata parser architecture and provider-specific parsing in Feylore.
 ---
 
-Documentation coming soon.
+Parsers extract embedded metadata, identifiers, technical properties, and
+artwork evidence from incoming media. Parser output is not automatically the
+canonical identity: it feeds validation, matching, enrichment, and provenance
+reconciliation.
+
+Feylore keeps parser/provider boundaries explicit so a malformed or unavailable
+external source does not prevent a local file from remaining usable. The
+provider examples below are implementation-dependent and should be checked
+against the enabled instance configuration.
 
 ## Metadata Parsers
 The goal for this was for each one to be basically individual plugins for easy editing. I think media consumption and regional differences made a strong case for seperation. Feylore is bundled with a global core. Some published as default are likely easier on API calls as well or take no end user setup. It might take some configuration to best suit your needs.

@@ -4,7 +4,14 @@ description: Clubs features and functionality in Feylore.
 ---
 
 
-Documentation coming soon.
+Clubs provide shared contexts around library works. Depending on the club
+configuration, members can select works, check in, discuss topics, share
+quotes, follow a schedule, and participate in sessions. Club visibility and
+membership are separate from the privacy of a user's personal reading history.
+
+Federation is not required for local Clubs. Federated Clubs remain a planned
+boundary with explicit instance and user opt-in; credentials and personal
+information stay on the home instance.
 ## Planned
 ## Considering
 Exporitng an open standard of media questions. Books to start

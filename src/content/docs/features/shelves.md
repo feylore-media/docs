@@ -3,7 +3,14 @@ title: Shelves
 description: Shelves for organizing and presenting library content.
 ---
 
-Documentation coming soon.
+Shelves are presentation and organization surfaces for library content. A shelf
+can have an icon and color, be global or module-scoped, and use private, shared,
+or collaborative visibility. Collaborative shelves can grant management access
+or invite view-only participants.
+
+Shelves do not replace domain identity. Books, tracks, movies, and other works
+remain owned by their domain while shelf membership provides another useful
+library context.
 
 ## Shelves
 Presentation - icon and color
