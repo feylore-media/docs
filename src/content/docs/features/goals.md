@@ -3,11 +3,21 @@ title: Goals
 description: Goals and progress features in Feylore.
 ---
 
-Goals are rule-driven personal tracking surfaces. They build on user activity
-and progress rather than pretending that provider metadata is personal intent.
-Goal definitions and progress remain account-scoped, with capabilities exposed
-by the enabled features and media domains.
+Goals turn an intention into a small, measurable plan. Choose a target, a
+metric, a time period, and the works or activity that count.
 
-Goals are implemented, while the broader collection of optional dashboard goal
-widgets remains in development. See [Home dashboard](/docs/features/home/) for
-the shared widget foundation.
+Examples:
+
+- Finish 30 books this year.
+- Listen for 10,000 minutes.
+- Watch 12 films from a shelf.
+- Complete works by 10 different authors.
+
+Rules can be combined for a focused goal, while unknown metadata remains
+unknown instead of being guessed. Progress is based on your activity and is
+separate from provider ratings. Completing a goal can award its associated
+achievement once.
+
+Challenges are organized collections of goals rather than a second tracking
+system. See [Home dashboard](/docs/features/home/) for adding goal-oriented
+widgets to a personal Home layout.

@@ -79,18 +79,7 @@ managed storage can remain outside Feylore's ownership model.
 - [Storage and files](/docs/self_hosting/storage/)
 - [Reverse proxy](/docs/self_hosting/reverse_proxy/)
 
-## Status guide
-
-Pages use these terms deliberately:
-
-- **Available** — supported by current application behavior and documented from
-  implementation evidence.
-- **Experimental** — implemented or exposed for controlled evaluation, with
-  important acceptance limits.
-- **In development** — active implementation work exists but the public
-  workflow is incomplete.
-- **Planned** — a product or architecture proposal, not a promise of current
-  functionality.
-
-The [documentation coverage report](/docs/guides/documentation-coverage/) tracks
-where detailed migration and screenshot work remains.
+For setup details and the boundaries of the V1 product, start with the guides
+for the feature you care about. The [V1 release reconciliation checklist](/docs/guides/release-reconciliation/)
+is maintained separately for release preparation and does not change the
+everyday product guide.
