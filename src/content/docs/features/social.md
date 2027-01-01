@@ -28,10 +28,14 @@ Watch parties and listen-together sessions are activities launched from a Club;
 they are not the Club itself. TTRPG campaigns can use a Club as their ongoing
 asynchronous home.
 
-## Sharing controls
+## Social Relationships, Presence & Messaging
 
-Choose what appears on a profile or Club: selected activity, ratings, progress,
-or statistics. A Club membership does not grant access to another person's
-private files or history. Full messaging, advanced social graphs, rich
-recommendations, and sophisticated synchronized sessions are outside the V1
-social model.
+- **Following & Mutual Friends:** Follow other users directionally; mutual following automatically constitutes friendship without a separate request lifecycle. Muting suppresses selected activity, and bidirectional blocking severs follows and prevents visibility or contact.
+- **Presence & Custom Status:** Presence combines availability (`online`, `idle`, `dnd`, `offline`), automatic media activity from active players/readers, and optional expiring custom status messages with independent privacy controls.
+- **Direct & Group Messaging:** Lightweight, media-aware private and group conversations support replies, mentions, reactions, polls, spoiler protection, unread counts, and explicit expansion into Clubs, buddy reads, watch parties, or challenges without exposing prior private message history to new members.
+- **Comments, Recommendations & Invitations:** Shared comments and reactions attach to eligible reviews, quotes, activity items, shelves, universes, and profiles (inheriting parent visibility). Structured recommendations and unified invitations integrate with Wishlists, Clubs, and conversations.
+- **Discovery & Moderation:** User discovery computes mutual connections, shared Clubs, and taste compatibility strictly from authorized visible ratings and Clubs—never private consumption history. Moderation is strictly snapshot-based on user-submitted reports rather than unrestricted browsing of private conversations.
+
+## Sharing Controls
+
+Choose what appears on a profile, Journal entry, or Club: `private`, `followers`, or `app`. Mutual friendship or Club membership never grants access to another person's private files, devices, or consumption history. Operational multi-instance federation and external messaging bridges remain separate upcoming milestones.
