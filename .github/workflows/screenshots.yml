@@ -27,10 +27,10 @@ jobs:
       DOCS_PASSWORD: isolated-documentation-password
     steps:
       - name: Checkout documentation
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Checkout released Feylore application
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           repository: feylore-media/feylore
           ref: ${{ inputs.release_tag || github.event.client_payload.release_tag }}
